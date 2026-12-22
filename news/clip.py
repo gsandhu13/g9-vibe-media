@@ -18,7 +18,7 @@ def fr(t):
             if p-.05<=T_<q-.02:
                 for i,l in enumerate(wrap(c,x,'black',70,960)): T(c,l,540,1345+i*88,70,'ffffff','black','m')
     if e>-.1:
-        k=on(t,b-a-.1,.35); c.rectangle(0,330,1080,1590); col(c,'0f1330',1*k); c.fill()
+        k=on(t,b-a-.1,.35); c.rectangle(0,352,1080,1568); col(c,'0f1330',1*k); c.fill()
         def card(): T(c,'5 world stories.',0,-300,96,'ffffff','black','m'); T(c,'Both sides of each.',0,-190,84,'ffe27a','black','m',maxw=960); box(c,-450,-90,900,170,85,'e11b22',sh=0); poly(c,[(-385,-45),(-385,35),(-315,-5)],'ffffff'); T(c,'Watch the full video',50,18,66,'ffffff','black','m',maxw=690); T(c,'G9 Media World',0,215,92,'ffffff','black','m'); T(c,'on YouTube',0,300,64,'ffffff','sans','m')
         scaled(c,540,900,pop(t,b-a,.5),card)
         T(c,'Voice and pictures made with AI tools',540,1430,34,'ffffff','sans','m',.8*k)
