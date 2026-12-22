@@ -1,6 +1,6 @@
 # G9 song video toolkit
 
-ledger.json = download count, queues, finished songs. Read it first; update and push it right after every download and every scheduled post.
+ledger.json = download count, queues, finished songs. Read it first, together with seo.md (keywords and titles for an English-speaking audience; follow it for every title, description and tag, and where it differs from other instructions about titles, seo.md wins); update and push it right after every download and every scheduled post.
 
 ## Pipeline (both channels)
 1. Suno: `audio-listen` BOTH versions (tag "G Nine Media"/"G Nine Kids" heard near the start? lyrics complete and in order? glitches? clean ending? score). Use the better one. Below 8/10 or a cut-off ending: make a new take (song credits), don't unlock.
