@@ -24,3 +24,21 @@ kidlib.py = shared drawing helpers and characters (bear, duck, bunny, bus, house
 kit.py = newer shared layer on kidlib (lyrics strip, logo, camera, pop words, render loop): start new songs with `from kit import *`. fruit.py (kitchen) and penguins.py (snow) are finished examples; never reuse those scenes either.
 lines.py now times each word by its own letters. Older bus.py/bath.py were timed with the previous version.
 `render.sh script.py frames out.mp4` renders in 2 processes and muxes song.mp3. `host.sh slug video thumb title` pushes the orphan branch kids/<slug> and checks HTTP 200. Save the Suno alignment/analysis JSON with `_save_result_to_file`.
+
+## CINEMATIC STORY STYLE (Gagan, 2026-12-22): the standard look for every new g9 vibe / G9 Media song. Replaces the one-line-art look.
+Why: in vidIQ's breakout list, illustrated story videos for songs ran 17x and 21x their channel's normal views. Small sample: treat it as a direction, and adjust from our own results.
+`vibe/cine.py` = engine, `vibe/porch_cine.py` = finished example (copy the approach, NEVER its scenes). Copy cine.py, logo.png, fonts/, lines.py next to the new song script with align.json and song.wav (48 kHz stereo).
+- Painted anime skies, cel-shaded clouds, a real story with 1-2 recurring characters, moving camera with parallax, light that breathes with the music (`Music.level/kick`), words lighting up as sung.
+- Write a story board first: 8-14 different shots for a full song, a new shot every 6-10 s and on every section change; same character clothes throughout; colour changes with the mood (verse calm, chorus brightest, bridge darkest, last chorus sunrise or warm). Repeated choruses get new shots or a new time of day.
+- First 3 s: the strongest picture, moving, with the song title. No slow logo intro.
+- Match place and palette to the genre: country = farm, road, porch; island pop = beach, boats, palms, neon sunset; R&B = rainy city, car, phone glow, rooftop. Draw what you need with cairo; add reusable shapes to cine.py.
+- Characters from behind, side or silhouette. No likeness of a real person, no copyrighted characters.
+- No whole-screen flashing. Keep lyrics off faces/characters: 9:16 words sit at 40% height, 16:9 at 88%. Keep Shorts text inside x 60-1020, y 300-1450.
+- `python3 song.py still t1 t2 ...` and LOOK at every shot in both shapes before the render; `python3 song.py out.mp4` renders 16:9, with VERT=1 it renders 9:16.
+- Opening "G9 Media presents", end card "Created and produced by G9 Media", logo top right on every frame, as before.
+
+## SNIPPETS: every new song gets one (Gagan, 2026-12-22)
+20-33 s vertical, starts ON a sung line of the catchiest chorus, one short hook line on frame 1 (who the song is for), last 3.5 s = `cta()` card "NEW SONG OUT NOW / title / Watch the full song / channel". cover = title over the best shot (`cover.py`).
+- g9 vibe songs: render the chorus with VERT=1 from the same song script (S0,S1 = chorus).
+- G9 Kids songs: `VERT=1 python3 promo.py video.mp4 start end "Title" "G9 Kids on YouTube" "NEW KIDS SONG" out.mp4`; run with STILL=2,18 first. Whole lines only: check start/end against the lyrics.
+Host next to the full video on its branch as <slug>-snippet.mp4 and <slug>-snippet.jpg. Log each in ledger.json "snippets".
