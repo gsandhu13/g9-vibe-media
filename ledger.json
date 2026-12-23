@@ -1,5 +1,5 @@
 {"rule":"Hard limit 20 Suno song downloads per calendar month, both channels together (Gagan, 2026-12-21). Re-downloading an unlocked song is free.",
- "downloads":{"2026-12":["Porch Light Burning v1","Porch Light Burning (G9 Media)","The Little Yellow Bus","Splish Splash Bubble Bath","Rainbow Fruit Song","Five Little Penguins"]},
+ "downloads":{"2026-12":["Porch Light Burning v1","Porch Light Burning (G9 Media)","The Little Yellow Bus","Splish Splash Bubble Bath","Rainbow Fruit Song","Five Little Penguins","Good Morning Farm"]},
  "vibe_queue":[
   {"title":"Half Past You","style":"island dance-pop","clips":["10f3a951-bd87-4959-9c3a-df21329b53f4","5015a312-8dbd-4b39-9645-1f9bee425572"],"post":"2026-12-23 18:00","needs_tag":true,"status":"todo"},
   {"title":"Three Dots","style":"melodic rap/R&B","clips":["26543602-c41c-4849-8c66-f43727a57efd","02eaaded-cf16-455b-a4d4-683188a36a74"],"post":"2026-12-25 18:00","needs_tag":true,"status":"todo"}],
