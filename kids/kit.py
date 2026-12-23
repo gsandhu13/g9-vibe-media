@@ -15,10 +15,10 @@ def lyrics(c,t,L,skip=(0,),until=1e9,sz=92,col2=None,y=1000):
                 on=w[1]-.03<=t; q=math.exp(-max(0,t-w[1])*6) if on else 0
                 txt(c,s0,xx+k/2,y-14*q,z,((col2 if kid and col2 else 'ffd84a') if on else 'ffffff'),'1d2b5a',.22,1+.13*q*min(1,4/len(s0))); xx+=k+sp
                 if ')' in w[0]: kid=False
-def logo_fade(c,t,DUR):
+def logo_fade(c,t,DUR,fade=(1,1,1)):
     c.save(); s=128/1482; c.translate(W-56-1226*s,40); box(c,-16,-14,1226*s+32,156,26,'24356f'); c.scale(s,s); c.set_source_surface(logo,0,0); c.paint(); c.restore()
     f=min(ez(t/.5),ez((DUR-t)/.8))
-    if f<1: c.set_source_rgba(1,1,1,1-f); c.paint()
+    if f<1: c.set_source_rgba(*fade,1-f); c.paint()
 def camera(CAM,t):
     for (a,*p),(b,*q) in zip(CAM,CAM[1:]):
         if a<=t<=b: k=ez((t-a)/(b-a)); return [u+(v-u)*k for u,v in zip(p,q)]

@@ -21,7 +21,7 @@ art.py = scenes as one continuous path (0..1200 x 0..620, enter/leave at y=560).
 ## kids/ (G9 Kids, 1080p cartoon)
 kidlib.py = shared drawing helpers and characters (bear, duck, bunny, bus, house, tree, face, txt). bus.py and bath.py = finished examples: copy the approach, never the scenes.
 
-kit.py = newer shared layer on kidlib (lyrics strip, logo, camera, pop words, render loop): start new songs with `from kit import *`. fruit.py (kitchen), penguins.py (snow) and farm.py (farm; animals in farmkit.py) are finished examples; never reuse those scenes either.
+kit.py = newer shared layer on kidlib (lyrics strip, logo, camera, pop words, render loop): start new songs with `from kit import *`. fruit.py (kitchen), penguins.py (snow) and farm.py (farm; animals in farmkit.py) and moon.py (night lullaby; soft dissolves, helpers in moonkit.py; `logo_fade` takes a fade colour, use night blue for bedtime songs) are finished examples; never reuse those scenes either.
 lines.py now times each word by its own letters. Older bus.py/bath.py were timed with the previous version.
 `render.sh script.py frames out.mp4` renders in 2 processes and muxes song.mp3. `host.sh slug video thumb title [snippet.mp4 cover.jpg]` pushes the orphan branch kids/<slug> and checks HTTP 200. Save the Suno alignment/analysis JSON with `_save_result_to_file`.
 
