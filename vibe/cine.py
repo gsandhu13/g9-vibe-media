@@ -157,7 +157,8 @@ def soft(a,s): return cv2.resize(cv2.GaussianBlur(cv2.resize(a,None,fx=.25,fy=.2
 # ---------- light, frame work ----------
 _sp={}
 def glow(fr,x,y,r,h,a):
-    r=int(r); k=(r,h)
+    r=int(r); r=r if r<24 else int(round(r/8)*8) if r<200 else int(round(r/20)*20); k=(r,h)   # rounded sizes keep the cache small
+    if len(_sp)>60 and k not in _sp: _sp.clear()
     if a<=.01 or r<2: return
     if k not in _sp:
         g=np.hypot(*np.mgrid[-128:128,-128:128])/128; q=np.clip(1-g,0,1)**2.3; _sp[k]=cv2.resize((q[...,None]*np.array(bgr(h))).astype(np.float32),(2*r,2*r),interpolation=cv2.INTER_CUBIC)

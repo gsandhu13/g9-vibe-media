@@ -37,6 +37,9 @@ Why: in vidIQ's breakout list, illustrated story videos for songs ran 17x and 21
 - `python3 song.py still t1 t2 ...` and LOOK at every shot in both shapes before the render; `python3 song.py out.mp4` renders 16:9, with VERT=1 it renders 9:16.
 - Opening "G9 Media presents", end card "Created and produced by G9 Media", logo top right on every frame, as before.
 
+- `vibe/actors.py` (2026-12-23) = reusable moving parts on top of cine.py: jointed couple (`fig`, `dance`, `walkers`, `seated`, `act` places them), palm, clockface/hand, scooter, glitter, petals, `patch/paste/dyn` for small per-frame drawings. `vibe/halfpast_cine.py` = second finished example (14 shots, full song + snippet with VERT=1; needs beats.json). Never reuse its scenes.
+- Memory: free each scene's layers when the shot changes (`_L.clear()` in `frame`), or a full-song render can be killed. If one half dies, render the missing frames with `part a b out.mp4` and concat. Keep the file under 100 MB (GitHub limit): about 3.8 Mbit/s for a 3-minute song. Check that nothing in the scene slides behind the logo when the camera zooms.
+
 ## SNIPPETS: every new song gets one (Gagan, 2026-12-22)
 20-33 s vertical, starts ON a sung line of the catchiest chorus, one short hook line on frame 1 (who the song is for), last 3.5 s = `cta()` card "NEW SONG OUT NOW / title / Watch the full song / channel". cover = title over the best shot (`cover.py`).
 - g9 vibe songs: render the chorus with VERT=1 from the same song script (S0,S1 = chorus).
