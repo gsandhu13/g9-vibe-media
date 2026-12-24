@@ -23,6 +23,7 @@ kidlib.py = shared drawing helpers and characters (bear, duck, bunny, bus, house
 
 kit.py = newer shared layer on kidlib (lyrics strip, logo, camera, pop words, render loop): start new songs with `from kit import *`. fruit.py (kitchen), penguins.py (snow) and farm.py (farm; animals in farmkit.py) and moon.py (night lullaby; soft dissolves, helpers in moonkit.py; `logo_fade` takes a fade colour, use night blue for bedtime songs) are finished examples; never reuse those scenes either.
 lines.py now times each word by its own letters. Older bus.py/bath.py were timed with the previous version.
+dino.py + dinokit.py (dinosaur valley, beach, night nest; dinosaurs with stomping feet, turns, bows) and abc_picnic.py + abckit.py (picnic pages that slide sideways; 26 alphabet pictures, sitting/standing friends) are finished examples too (2026-12-24); never reuse those scenes. Don't name a script abc.py unless it is loaded by path (it hides Python's own abc).
 `render.sh script.py frames out.mp4` renders in 2 processes and muxes song.mp3. `host.sh slug video thumb title [snippet.mp4 cover.jpg]` pushes the orphan branch kids/<slug> and checks HTTP 200. Save the Suno alignment/analysis JSON with `_save_result_to_file`.
 
 ## CINEMATIC STORY STYLE (Gagan, 2026-12-22): the standard look for every new g9 vibe / G9 Media song. Replaces the one-line-art look.
@@ -41,6 +42,7 @@ Why: in vidIQ's breakout list, illustrated story videos for songs ran 17x and 21
 - Memory: free each scene's layers when the shot changes (`_L.clear()` in `frame`), or a full-song render can be killed. If one half dies, render the missing frames with `part a b out.mp4` and concat. Keep the file under 100 MB (GitHub limit): about 3.8 Mbit/s for a 3-minute song. Check that nothing in the scene slides behind the logo when the camera zooms.
 
 ## SNIPPETS: every new song gets one (Gagan, 2026-12-22)
+KIDS SONGS: NO SNIPPETS since 2026-12-24 (Gagan). G9 Kids songs go on the G9 Kids YouTube channel only; ignore the kids lines below.
 20-33 s vertical, starts ON a sung line of the catchiest chorus, one short hook line on frame 1 (who the song is for), last 3.5 s = `cta()` card "NEW SONG OUT NOW / title / Watch the full song / channel". cover = title over the best shot (`cover.py`).
 - g9 vibe songs: render the chorus with VERT=1 from the same song script (S0,S1 = chorus).
 - G9 Kids songs: `VERT=1 python3 promo.py video.mp4 start end "Title" "G9 Kids on YouTube" "NEW KIDS SONG" out.mp4`; run with STILL=2,18 first. Whole lines only: check start/end against the lyrics.
