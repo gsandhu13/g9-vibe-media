@@ -25,6 +25,7 @@ kit.py = newer shared layer on kidlib (lyrics strip, logo, camera, pop words, re
 lines.py now times each word by its own letters. Older bus.py/bath.py were timed with the previous version.
 dino.py + dinokit.py (dinosaur valley, beach, night nest; dinosaurs with stomping feet, turns, bows) and abc_picnic.py + abckit.py (picnic pages that slide sideways; 26 alphabet pictures, sitting/standing friends) are finished examples too (2026-12-24); never reuse those scenes. Don't name a script abc.py unless it is loaded by path (it hides Python's own abc).
 `render.sh script.py frames out.mp4` renders in 2 processes and muxes song.mp3. `host.sh slug video thumb title [snippet.mp4 cover.jpg]` pushes the orphan branch kids/<slug> and checks HTTP 200. Save the Suno alignment/analysis JSON with `_save_result_to_file`.
+puddle.py + rainkit.py (rainy day: raincoat friends, wet puppy, snail, worm, dancing raindrops, puddle splashes, drop-shaped scene wipe) and brush.py + brushkit.py (bedroom, bathroom, close-up smiles with teeth, toothbrushes, tooth friends, bubble wipe) are finished examples too (2026-12-25); never reuse those scenes. Friendly teeth: rounded, a gap with the tongue showing, highlight in light blue (yellow looks dirty).
 
 ## CINEMATIC STORY STYLE (Gagan, 2026-12-22): the standard look for every new g9 vibe / G9 Media song. Replaces the one-line-art look.
 Why: in vidIQ's breakout list, illustrated story videos for songs ran 17x and 21x their channel's normal views. Small sample: treat it as a direction, and adjust from our own results.
