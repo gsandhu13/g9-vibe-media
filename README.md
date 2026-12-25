@@ -41,6 +41,8 @@ Why: in vidIQ's breakout list, illustrated story videos for songs ran 17x and 21
 
 - `vibe/actors.py` (2026-12-23) = reusable moving parts on top of cine.py: jointed couple (`fig`, `dance`, `walkers`, `seated`, `act` places them), palm, clockface/hand, scooter, glitter, petals, `patch/paste/dyn` for small per-frame drawings. `vibe/halfpast_cine.py` = second finished example (14 shots, full song + snippet with VERT=1; needs beats.json). Never reuse its scenes.
 - Memory: free each scene's layers when the shot changes (`_L.clear()` in `frame`), or a full-song render can be killed. If one half dies, render the missing frames with `part a b out.mp4` and concat. Keep the file under 100 MB (GitHub limit): about 3.8 Mbit/s for a 3-minute song. Check that nothing in the scene slides behind the logo when the camera zooms.
+- `vibe/city.py` (2026-12-25) = rainy-city parts on top of actors.py: side-view people in coats (`coat`: walk, sit, wind, scarf, phone in hand), typing `dots`, chat `bubble`, `phone`, `umbrella`, `moonphase`, `windows`, `steam`. `vibe/threedots_cine.py` = third finished example (16 shots + snippet). Never reuse its scenes. `vibe/host.sh` hosts on music/<slug> (set TRAILER).
+- needs_tag fix that worked: ask audio-create for a NEW 5 s section at the very start with only the spoken tag, not "add a tag in the intro" (that got buried). The result keeps the old audio, so if its lyrics alignment is "unavailable", use the original clip's alignment + the length difference. Check audio-listen hears the tag, trim repeats and silent gaps with ffmpeg.
 
 ## SNIPPETS: every new song gets one (Gagan, 2026-12-22)
 KIDS SONGS: NO SNIPPETS since 2026-12-24 (Gagan). G9 Kids songs go on the G9 Kids YouTube channel only; ignore the kids lines below.
