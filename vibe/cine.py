@@ -281,7 +281,7 @@ def main(frame,start=0,end=None,argv=sys.argv):
         for t in map(float,argv[2:]): cv2.imwrite(f"st{'v' if VERT else ''}_{t:06.1f}.jpg",frame(t))
         return
     if argv[1]=='part':
-        a,b,out=int(argv[2]),int(argv[3]),argv[4]; p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','19','-threads','1','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
+        a,b,out=int(argv[2]),int(argv[3]),argv[4]; p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf',os.environ.get('CRF','19'),'-threads','1','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
         for k in range(a,b): p.stdin.write(frame(k/FPS).tobytes())
         p.stdin.close(); sys.exit(p.wait())
     out=argv[1]; a,b=round(start*FPS),round(end*FPS); m=(a+b)//2; T=out[:-4]; ps=[subprocess.Popen([sys.executable,argv[0],'part',str(x),str(y),f'{T}.{i}.mp4']) for i,(x,y) in enumerate(((a,m),(m,b)))]

@@ -16,6 +16,7 @@ def paste(fr,p,x,y,a=1):
     r=fr[y0:y1,x0:x1].copy(); fr[y0:y1,x0:x1]=comp(r,q)
 def dyn(fr,x,y,w,h,fn,a=1,z=1):
     """draw with cairo straight on the frame: fn(c) works around (0,0)=centre of the patch, z = zoom"""
+    if a<=.01 or w*z<2 or h*z<2: return
     paste(fr,patch(w*z,h*z,lambda c:(c.translate(w*z/2,h*z/2),c.scale(z,z),fn(c))),x-w*z/2,y-h*z/2,a)
 def rimlight(p,rim,side,k=.9,r=3.5):
     a=p[...,3]; m=np.float32([[1,0,-side*r],[0,1,r*.55]]); sh=cv2.warpAffine(a,m,(p.shape[1],p.shape[0])); e=cv2.GaussianBlur(cv2.subtract(a,sh),(0,0),.8).astype(np.float32)/255*k*(a[...,None][...,0]/255)
