@@ -62,9 +62,9 @@ def fig(c,who,x=0,face=0,hip=(0,-47),lean=0,tilt=0,hands=((-13,-46),(13,-46)),fe
         tap(c,(e[0]+(h[0]-e[0])*(.2 if he else 0),e[1]+(h[1]-e[1])*(.2 if he else 0)),h,w[1],w[2],sk); g=math.hypot(h[0]-e[0],h[1]-e[1]) or 1; tap(c,h,(h[0]+(h[0]-e[0])/g*2.6,h[1]+(h[1]-e[1])/g*2.6),1.9 if he else 1.55,1.0,sk)
     def leg(i):
         a=A(-hw if i==0 else hw,0); k,b=ik(a,feet[i],24,24,knee[i]); k=k if f else ((a[0]+b[0])/2+(-.7 if i==0 else .7),(a[1]+b[1])/2); lc=P['leg2'] if (i==far if f else i==0) else P['leg']
-        if he: tap(c,a,k,5.3,4,lc); m=(k[0]+(b[0]-k[0])*.86,k[1]+(b[1]-k[1])*.86); tap(c,m,b,2,1.7,P['skin']); tap(c,k,m,4,3.2,lc)
+        if he: tap(c,a,k,5.3,4,lc); m=(k[0]+(b[0]-k[0])*.86,k[1]+(b[1]-k[1])*.86); tap(c,m,b,*((2.9,2.6,P['boot']) if P.get('boot') else (2,1.7,P['skin']))); tap(c,k,m,4,3.2,lc)
         else: tap(c,a,k,4.6,3,lc); tap(c,k,(k[0]+(b[0]-k[0])*.4,k[1]+(b[1]-k[1])*.4),3,2.75,lc); tap(c,(k[0]+(b[0]-k[0])*.4,k[1]+(b[1]-k[1])*.4),b,2.75,1.5,lc)
-        ff=f*4.6 if f else (-1.2 if i==0 else 1.2); tap(c,(b[0],b[1]+.4),(b[0]+ff,b[1]+.8),1.6,1.15,P['skin'] if he else lc)
+        ff=f*4.6 if f else (-1.2 if i==0 else 1.2); tap(c,(b[0],b[1]+.4-(.5 if P.get('boot') else 0)),(b[0]+ff*(1.2 if P.get('boot') else 1),b[1]+.8-(.2 if P.get('boot') else 0)),*((2.2,1.5) if P.get('boot') else (1.6,1.15)),P.get('boot') or (P['skin'] if he else lc))
     if f and not he: hairshape(c,A,T,P,hair,f,tilt,back=True)
     if f: arm(far)
     if legs: leg(far); leg(1-far)
@@ -110,7 +110,16 @@ def head(c,A,T,P,who,f,tilt):
         if who=='he':
             for a,b in ((4.2,-5.8),(1,-7.8),(-2.4,-7.8),(-5.4,-5.4),(-6.6,-2)): c.arc(a,b,2.2,0,7); c.fill()
         col(c,mix(P['skin'],'8a4a40',.25)); c.arc(-.9,1.6,1.3,0,7); c.fill()
+    if P.get('cow'): cowhat(c,P,f)
     c.restore()
+def cowhat(c,P,f):
+    """cowboy hat in head coordinates"""
+    a,b=P['cow'],P.get('cow2') or mix(P['cow'],'20102a',.35)
+    if f: c.translate(-.6,-3.6); c.rotate(-.05)
+    else: c.translate(0,-2.6)
+    c.move_to(-6.6,0); c.curve_to(-7,-6,-5.4,-10.6,-3,-10.4); c.curve_to(-1,-10,.4,-8.8,2.4,-10); c.curve_to(5.2,-11,6.6,-6,6.4,0); c.close_path(); col(c,a); c.fill()
+    c.rectangle(-6.7,-2.4,13.2,1.9); col(c,b); c.fill()
+    c.move_to(-12.6,-2.6); c.curve_to(-8,1.6,8,1.6,12.8,-2.2); c.curve_to(9,3,-8,3.2,-12.6,-2.6); c.close_path(); col(c,mix(a,b,.25)); c.fill()
 def hairshape(c,A,T,P,hair,f,tilt,back=False):
     x,y=A(f*-1.2,T+12); tx,ty=x+hair[0],y+hair[1]; r=6.6 if f==0 else 5.4; dx,dy=hair; n=math.hypot(dx,dy) or 1; p=(-dy/n,dx/n); q=lambda k,s:(x+dx*k+p[0]*s,y+dy*k+p[1]*s)
     c.move_to(*q(0,r)); c.curve_to(*q(.35,r+1.6),*q(.65,r-1.4),*q(.92,r-.6)); c.curve_to(*q(1.05,r-2),*q(1,2.4),*q(1.06,1.4)); c.curve_to(*q(.95,.4),*q(1.02,-1.6),*q(1.0,-2.6)); c.curve_to(*q(1.02,-4),*q(.88,-r),*q(.8,-r+.4)); c.curve_to(*q(.6,-r-1.4),*q(.35,-r+.6),*q(0,-r)); c.close_path(); col(c,P['hair']); c.fill()
@@ -122,23 +131,23 @@ def seated(c,who,x,lean=0,tilt=0,hands=((-9,-6),(9,-6)),hair=(0,26)):
     else:
         smooth(c,[(x-17,3.5),(x-14,-5),(x-5,-11),(x+5,-11),(x+14,-5),(x+17,3.5)]); col(c,PAL['she']['top']); c.fill()
     fig(c,who,x,0,hip=(0,-3),lean=lean,tilt=tilt,hands=hands,hair=hair,legs=False,skirt=(0,-2) if who=='she' else (0,0))
-def dance(c,b,gap=11,turn=True):
+def dance(c,b,gap=11,turn=True,pm=None,pw=None):
     """a couple dancing on the beat; b = beat count (float)"""
     s=math.sin(math.pi*b/2); bob=-abs(math.sin(math.pi*b))*1.6; ph=(b%16)-8; sp=turn and 0<=ph<4; st=1.8*math.sin(math.pi*b)
     if not sp:
         hy=-66+4*s; m=1.5*s
-        fig(c,'he',-gap+2*s,1,hip=(1,-48+bob),lean=3+3*s,tilt=5*s,hands=((gap-1+m,hy+3),(gap-3+m,hy)),elb=(-1,-1),knee=(-1,-1),feet=((-5+st,-1.5-max(0,st)),(4-st,-1.5-max(0,-st))))
-        fig(c,'she',gap+2*s,-1,hip=(-1,-46.5+bob),lean=-3+3*s,tilt=5*s,hands=((-gap+2+m,hy),(-gap-1+m,hy+3)),elb=(1,1),knee=(1,1),feet=((-4+st,-1.5-max(0,st)),(4-st,-1.5-max(0,-st))),hair=(5+4*s,25),skirt=(3*s,2+abs(s)*2))
+        fig(c,'he',pal=pm,x=-gap+2*s,face=1,hip=(1,-48+bob),lean=3+3*s,tilt=5*s,hands=((gap-1+m,hy+3),(gap-3+m,hy)),elb=(-1,-1),knee=(-1,-1),feet=((-5+st,-1.5-max(0,st)),(4-st,-1.5-max(0,-st))))
+        fig(c,'she',pal=pw,x=gap+2*s,face=-1,hip=(-1,-46.5+bob),lean=-3+3*s,tilt=5*s,hands=((-gap+2+m,hy),(-gap-1+m,hy+3)),elb=(1,1),knee=(1,1),feet=((-4+st,-1.5-max(0,st)),(4-st,-1.5-max(0,-st))),hair=(5+4*s,25),skirt=(3*s,2+abs(s)*2))
     else:
         a=ph/4*2*math.pi; k=math.sin(math.pi*ph/4); f=(-1,0,1,0)[int((ph+.5)%4)]
-        fig(c,'he',-gap-2,1,hip=(1,-48+bob),lean=2,tilt=-6,hands=((-7,-46),(gap+4,-101)),elb=(1,1),knee=(-1,-1),feet=((-5,-1.5),(4,-1.5)))
-        fig(c,'she',gap+3,f,hip=(0,-45+bob),lean=4*math.sin(a),tilt=0,hands=((-8,-104),(13+4*k,-58)) if f==0 else (((-13-2*k,-58),(-8,-104)) if f==-1 else ((15,-58),(-8,-104))),elb=(-1,-1) if f==0 else ((1,-1) if f==-1 else (-1,-1)),knee=(-1,1) if f==0 else (-f*-1,-f*-1),feet=((-3,-1.5-1.2*k),(3.5,-1.5)),hair=(-14*math.sin(a+.6),22-4*k),skirt=(-3*math.sin(a),4+8*k))
-def walkers(c,ph,run=0,gap=11,up=0):
+        fig(c,'he',pal=pm,x=-gap-2,face=1,hip=(1,-48+bob),lean=2,tilt=-6,hands=((-7,-46),(gap+4,-101)),elb=(1,1),knee=(-1,-1),feet=((-5,-1.5),(4,-1.5)))
+        fig(c,'she',pal=pw,x=gap+3,face=f,hip=(0,-45+bob),lean=4*math.sin(a),tilt=0,hands=((-8,-104),(13+4*k,-58)) if f==0 else (((-13-2*k,-58),(-8,-104)) if f==-1 else ((15,-58),(-8,-104))),elb=(-1,-1) if f==0 else ((1,-1) if f==-1 else (-1,-1)),knee=(-1,1) if f==0 else (-f*-1,-f*-1),feet=((-3,-1.5-1.2*k),(3.5,-1.5)),hair=(-14*math.sin(a+.6),22-4*k),skirt=(-3*math.sin(a),4+8*k))
+def walkers(c,ph,run=0,gap=11,up=0,pm=None,pw=None):
     """two people walking/running away from the camera hand in hand; ph = steps"""
     for who,x,o in (('he',-gap,0),('she',gap,.5)):
         a=math.sin(math.pi*(ph+o)); b=-abs(math.cos(math.pi*(ph+o)))*(1.2+2.4*run); L=(-3.8,-1.5-max(0,a)*(5+13*run)); R=(3.8,-1.5-max(0,-a)*(5+13*run)); i=1 if who=='he' else 0; sg=1 if who=='he' else -1
         hj=(sg*gap*.93,-50-up+1.5*a+b); fr_=(-sg*(13+run*4),-50-run*10*max(0,a)-2*a); h=(fr_,hj) if who=='he' else (hj,fr_)
-        fig(c,who,x+run*a*.8,0,hip=(0,(-47 if who=='he' else -45)+b),lean=1.5*a,tilt=sg*(3-2*run),hands=h,feet=(L,R),knee=(1,-1) if run else (-1,1),hair=(3*math.sin(math.pi*ph*.5)+run*4*a,25-run*3),skirt=(2.5*a,2+run*3))
+        fig(c,who,x+run*a*.8,0,pal=pm if who=='he' else pw,hip=(0,(-47 if who=='he' else -45)+b),lean=1.5*a,tilt=sg*(3-2*run),hands=h,feet=(L,R),knee=(1,-1) if run else (-1,1),hair=(3*math.sin(math.pi*ph*.5)+run*4*a,25-run*3),skirt=(2.5*a,2+run*3))
 # ---------- things ----------
 def palm(c,x,y,h,lean,dark,hi,seed=0,n=11,size=.30 if VERT else .52,w=.035):
     r=np.random.default_rng(seed); tx,ty=x+lean,y-h; w0,w1=h*w,h*w*.5
