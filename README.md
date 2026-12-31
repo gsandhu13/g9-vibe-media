@@ -54,3 +54,6 @@ KIDS SONGS: NO SNIPPETS since 2026-12-24 (Gagan). G9 Kids songs go on the G9 Kid
 - g9 vibe songs: render the chorus with VERT=1 from the same song script (S0,S1 = chorus).
 - G9 Kids songs: `VERT=1 python3 promo.py video.mp4 start end "Title" "G9 Kids on YouTube" "NEW KIDS SONG" out.mp4`; run with STILL=2,18 first. Whole lines only: check start/end against the lyrics.
 Host next to the full video on its branch as <slug>-snippet.mp4 and <slug>-snippet.jpg. Log each in ledger.json "snippets".
+
+## REALISM KIT (2026-12-31)
+Every map, place, object and space shot should look real: see `realism/README.md` (real NASA Earth imagery, real terrain, OSM/Natural Earth roads and rivers, Poly Haven CC0 photo textures, CC0 HDRI skies, NASA 3D models) and the tested tools `realism/earth_fetch.py` + `realism/earth_shot.py`.
