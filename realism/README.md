@@ -30,6 +30,10 @@ presented as real. No real people's faces.
    `ffmpeg -i k_%03d.png -vf "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,scale=1080:1920:flags=lanczos"`.
    Keep the camera at 35 km or higher: below that the 460 m/px imagery goes soft. The marker's screen
    position is written to `<frame>.json` so 2D labels can sit exactly on it.
+   Lessons from the first test (2026-12-31): make the region box reach ~300 km past everything the camera
+   sees (horizon included) or the edge of the data shows; water roughness 0.28 / specular 0.35 keeps the sun
+   glint soft (0.1 blows it out to a white block); 540x960 keyframes at 16 samples take ~33 s each and upscale
+   well; draw labels AFTER interpolation so text stays sharp.
 2. **Close-ups of towns, roads, rivers, borders** (below 35 km): build the place from REAL vector data:
    OSM roads from the PeakNav tiles or Natural Earth, river and coast lines from Natural Earth, extruded
    terrain from ASTER tiles; surfaces with Poly Haven asphalt/grass/water/rock textures; light with a

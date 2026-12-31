@@ -41,7 +41,7 @@ o = N.new('ShaderNodeOutputMaterial')
 alb = N.new('ShaderNodeTexImage'); alb.image = bpy.data.images.load(R + 'albedo.jpg'); alb.extension = 'EXTEND'
 lm = N.new('ShaderNodeTexImage'); lm.image = bpy.data.images.load(R + 'land.png'); lm.image.colorspace_settings.name = 'Non-Color'; lm.extension = 'EXTEND'
 land = N.new('ShaderNodeBsdfPrincipled'); land.inputs['Roughness'].default_value = 0.9
-water = N.new('ShaderNodeBsdfPrincipled'); water.inputs['Roughness'].default_value = 0.1; water.inputs['Specular IOR Level'].default_value = 0.5
+water = N.new('ShaderNodeBsdfPrincipled'); water.inputs['Roughness'].default_value = 0.28; water.inputs['Specular IOR Level'].default_value = 0.35
 mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 0.6
 L.new(alb.outputs['Color'], mul.inputs['A']); mul.inputs['B'].default_value = (0.8, 0.9, 1.0, 1)
 L.new(alb.outputs['Color'], land.inputs['Base Color']); L.new(mul.outputs['Result'], water.inputs['Base Color'])
